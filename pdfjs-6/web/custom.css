@@ -1,0 +1,31 @@
+/* Customizations layered on top of the stock pdf.js 6.x viewer.css. */
+
+/* Presentation Mode button added to the main toolbar (legacy viewer parity). */
+#presentationModeMain::before {
+  -webkit-mask-image: var(--toolbarButton-presentationMode-icon);
+  mask-image: var(--toolbarButton-presentationMode-icon);
+}
+
+/* The legacy toolbar / page background was a flat light grey. Keep that look
+   for now; full visual parity (58px bar, custom SVGs) is tracked separately. */
+:root {
+  --toolbar-bg-color: #dddddd;
+  --body-bg-color: #dddddd;
+  --toolbar-border-color: #c8c8c8;
+}
+
+/* Hand tool: while panning, don't let the text layer start a text selection. */
+#viewerContainer.grab-to-pan-grab .textLayer,
+#viewerContainer.grab-to-pan-grab .textLayer span {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The legacy viewer hid the bookmark button entirely. It stays in the DOM
+   because viewer.mjs binds listeners to it unconditionally. It also had no
+   "Open file" entry (documents are always supplied by the host via ?url=). */
+#viewBookmark,
+#viewBookmarkSeparator,
+#secondaryOpenFile {
+  display: none !important;
+}
