@@ -2015,6 +2015,30 @@ html[dir='rtl'] #documentPropertiesOverlay .row > * {
   z-index: 50000;
 }
 
+/* Hand tool: don't let the text layer capture gestures, so dragging
+   (including touch panning) scrolls the document instead of selecting text. */
+#viewerContainer.grab-to-pan-grab .textLayer,
+#viewerContainer.grab-to-pan-grab .textLayer > span {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* On touch devices keep native scrolling/momentum while the hand tool is
+   active; the desktop grab-to-pan overlay rules would block it. */
+@media (hover: none), (pointer: coarse) {
+  #viewerContainer.grab-to-pan-grab:active {
+    position: absolute;
+    top: 58px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: auto;
+    overflow: auto;
+  }
+}
+
 @page {
   margin: 0;
 }

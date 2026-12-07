@@ -149,8 +149,7 @@
           openFile: document.getElementById('openFile'),
           print: document.getElementById('print'),
           presentationModeButton: document.getElementById('presentationMode'),
-          download: document.getElementById('download'),
-          viewBookmark: document.getElementById('viewBookmark')
+          download: document.getElementById('download')
         },
         secondaryToolbar: {
           toolbar: document.getElementById('secondaryToolbar'),
@@ -160,7 +159,6 @@
           openFileButton: document.getElementById('secondaryOpenFile'),
           printButton: document.getElementById('secondaryPrint'),
           downloadButton: document.getElementById('secondaryDownload'),
-          viewBookmarkButton: document.getElementById('secondaryViewBookmark'),
           firstPageButton: document.getElementById('firstPage'),
           lastPageButton: document.getElementById('lastPage'),
           pageRotateCwButton: document.getElementById('pageRotateCw'),
@@ -2019,9 +2017,6 @@
         })["catch"](function () {});
       }
     
-      var href = PDFViewerApplication.pdfLinkService.getAnchorUrl(location.pdfOpenParams);
-      PDFViewerApplication.appConfig.toolbar.viewBookmark.href = href;
-      PDFViewerApplication.appConfig.secondaryToolbar.viewBookmarkButton.href = href;
       var currentPage = PDFViewerApplication.pdfViewer.getPageView(PDFViewerApplication.page - 1);
       var loading = currentPage.renderingState !== _pdf_rendering_queue.RenderingStates.FINISHED;
       PDFViewerApplication.toolbar.updateLoadingIndicatorState(loading);
@@ -2107,8 +2102,6 @@
         }
     
         var appConfig = PDFViewerApplication.appConfig;
-        appConfig.toolbar.viewBookmark.setAttribute('hidden', 'true');
-        appConfig.secondaryToolbar.viewBookmarkButton.setAttribute('hidden', 'true');
         appConfig.toolbar.download.setAttribute('hidden', 'true');
         appConfig.secondaryToolbar.downloadButton.setAttribute('hidden', 'true');
       };
@@ -4225,7 +4218,7 @@
     exports.OptionKind = OptionKind;
     var defaultOptions = {
       cursorToolOnLoad: {
-        value: 0,
+        value: 1,
         kind: OptionKind.VIEWER + OptionKind.PREFERENCE
       },
       defaultUrl: {
@@ -12758,10 +12751,6 @@
           eventName: 'download',
           close: true
         }, {
-          element: options.viewBookmarkButton,
-          eventName: null,
-          close: true
-        }, {
           element: options.firstPageButton,
           eventName: 'firstpage',
           close: true
@@ -13931,7 +13920,7 @@
     function getDefaultPreferences() {
       if (!defaultPreferences) {
         defaultPreferences = Promise.resolve({
-          "cursorToolOnLoad": 0,
+          "cursorToolOnLoad": 1,
           "defaultZoomValue": "",
           "disablePageLabels": false,
           "enablePrintAutoRotate": false,

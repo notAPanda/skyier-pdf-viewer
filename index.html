@@ -10,7 +10,7 @@
       <meta charset="utf-8" />
       <meta
         name="viewport"
-        content="width=device-width, initial-scale=1, maximum-scale=1"
+        content="width=device-width, initial-scale=1, user-scalable=yes"
       />
       <meta name="google" content="notranslate" />
       <title>PDF Viewer</title>
@@ -246,34 +246,9 @@
             <div id="secondaryToolbarButtonContainer">
               <button
                 id="secondaryPresentationMode"
-                class="secondaryToolbarButton presentationMode visibleLargeView"
+                class="secondaryToolbarButton presentationMode visibleSmallView"
                 title="Switch to Presentation Mode"
                 tabindex="51"
-                data-l10n-id="presentation_mode"
-              >
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 32 32"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    class="button-icon"
-                    d="M8.414 7l5.293 5.293a1 1 0 0 1-1.414 1.414L7 8.414V12a1 1 0 0 1-2 0V7a2 2 0 0 1 2-2h5a1 1 0 0 1 0 2H8.414zm15.172 0H20a1 1 0 0 1 0-2h5a2 2 0 0 1 2 2v5a1 1 0 0 1-2 0V8.414l-5.293 5.293a1 1 0 0 1-1.414-1.414L23.586 7zM8.414 25H12a1 1 0 0 1 0 2H7a2 2 0 0 1-2-2v-5a1 1 0 0 1 2 0v3.586l5.293-5.293a1 1 0 0 1 1.414 1.414L8.414 25zm15.172 0l-5.293-5.293a1 1 0 0 1 1.414-1.414L25 23.586V20a1 1 0 0 1 2 0v5a2 2 0 0 1-2 2h-5a1 1 0 0 1 0-2h3.586z"
-                    fill-rule="nonzero"
-                    fill="#4B4B4B"
-                  />
-                </svg>
-                <span data-l10n-id="presentation_mode_label">
-                  Presentation Mode
-                </span>
-              </button>
-
-              <button
-                id="presentationMode"
-                class="secondaryToolbarButton presentationMode hiddenLargeView"
-                title="Switch to Presentation Mode"
-                tabindex="31"
                 data-l10n-id="presentation_mode"
               >
                 <svg
@@ -323,30 +298,6 @@
               >
                 <span data-l10n-id="download_label">Download</span>
               </button>
-
-              <a
-                href="#"
-                id="secondaryViewBookmark"
-                class="secondaryToolbarButton bookmark hidden"
-                title="Current view (copy or open in new window)"
-                tabindex="55"
-                data-l10n-id="bookmark"
-              >
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 32 32"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    class="button-icon"
-                    d="M12 23.195l2.598-2.597a2 2 0 0 1 2.828 0L20 23.172V7h-8v16.195zM12 5h8a2 2 0 0 1 2 2v18.586a1 1 0 0 1-1.707.707l-4.281-4.281-4.305 4.305A1 1 0 0 1 10 25.61V7a2 2 0 0 1 2-2z"
-                    fill-rule="nonzero"
-                    fill="#4B4B4B"
-                  />
-                </svg>
-                <span data-l10n-id="bookmark_label">Current View</span>
-              </a>
 
               <div class="horizontalToolbarSeparator visibleLargeView"></div>
 
@@ -792,13 +743,12 @@
                     </svg>
                     <span data-l10n-id="download_label">Download</span>
                   </button>
-                  <a
-                    href="#"
-                    id="viewBookmark"
-                    class="toolbarButton bookmark hiddenSmallView"
-                    title="Current view (copy or open in new window)"
-                    tabindex="35"
-                    data-l10n-id="bookmark"
+                  <button
+                    id="presentationMode"
+                    class="toolbarButton presentationMode hiddenSmallView"
+                    title="Switch to Presentation Mode"
+                    tabindex="36"
+                    data-l10n-id="presentation_mode"
                   >
                     <svg
                       width="32"
@@ -808,13 +758,15 @@
                     >
                       <path
                         class="button-icon"
-                        d="M12 23.195l2.598-2.597a2 2 0 0 1 2.828 0L20 23.172V7h-8v16.195zM12 5h8a2 2 0 0 1 2 2v18.586a1 1 0 0 1-1.707.707l-4.281-4.281-4.305 4.305A1 1 0 0 1 10 25.61V7a2 2 0 0 1 2-2z"
+                        d="M8.414 7l5.293 5.293a1 1 0 0 1-1.414 1.414L7 8.414V12a1 1 0 0 1-2 0V7a2 2 0 0 1 2-2h5a1 1 0 0 1 0 2H8.414zm15.172 0H20a1 1 0 0 1 0-2h5a2 2 0 0 1 2 2v5a1 1 0 0 1-2 0V8.414l-5.293 5.293a1 1 0 0 1-1.414-1.414L23.586 7zM8.414 25H12a1 1 0 0 1 0 2H7a2 2 0 0 1-2-2v-5a1 1 0 0 1 2 0v3.586l5.293-5.293a1 1 0 0 1 1.414 1.414L8.414 25zm15.172 0l-5.293-5.293a1 1 0 0 1 1.414-1.414L25 23.586V20a1 1 0 0 1 2 0v5a2 2 0 0 1-2 2h-5a1 1 0 0 1 0-2h3.586z"
                         fill-rule="nonzero"
                         fill="#4B4B4B"
                       />
                     </svg>
-                    <span data-l10n-id="bookmark_label">Current View</span>
-                  </a>
+                    <span data-l10n-id="presentation_mode_label">
+                      Presentation Mode
+                    </span>
+                  </button>
 
                   <div class="verticalToolbarSeparator hiddenSmallView"></div>
 
@@ -822,7 +774,7 @@
                     id="secondaryToolbarToggle"
                     class="toolbarButton"
                     title="Tools"
-                    tabindex="36"
+                    tabindex="37"
                     data-l10n-id="tools"
                   >
                     <svg
@@ -1233,9 +1185,12 @@
                 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.3.200/pdf.worker.min.js',
               )
               PDFViewerApplicationOptions.set('defaultUrl', pdfUrl)
+              // Mitigates CVE-2024-4367 (arbitrary JS from malicious PDFs).
+              PDFViewerApplicationOptions.set('isEvalSupported', false);
               PDFViewerApplicationOptions.set('disableDownload', true);
-              PDFViewerApplicationOptions.set('viewBookmark', false);
               PDFViewerApplicationOptions.set('defaultZoomValue', 'page-width');
+              // 1 = Hand Tool (pan/scroll), 0 = Text Select Tool
+              PDFViewerApplicationOptions.set('cursorToolOnLoad', 1);
             })
             window.webViewerLoad()
           }
