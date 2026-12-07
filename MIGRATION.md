@@ -1,9 +1,8 @@
-# Migracja pdf.js 2.3.200 → 6.5.438 (POC)
+# Migracja pdf.js 2.3.200 → 6.5.438
 
-Gałąź `pdfjs-6-poc`. Celem jest sprawdzenie realnego nakładu pracy przy przejściu
-na aktualne pdf.js, bez ruszania produkcji.
+Wdrożone na `master` (pierwotnie POC na gałęzi `pdfjs-6-poc`).
 
-## Co jest na gałęzi
+## Co jest w repo
 
 | Ścieżka | Opis |
 | --- | --- |
@@ -43,7 +42,7 @@ python3 -m http.server 8932
 
 ## Wymaga decyzji / dokończenia
 
-- [ ] **Wygląd**: POC zostawia nowy, 32-px toolbar i ikony z 6.x. Stary viewer miał
+- [ ] **Wygląd**: Wdrożenie zostawia nowy, 32-px toolbar i ikony z 6.x. Stary viewer miał
       pasek 58 px i własny zestaw inline SVG. Trzeba wybrać: adoptujemy nowy wygląd
       czy portujemy stary CSS/ikony (większy nakład, ryzyko regresji).
 - [ ] **Branding**: `#filestackBranding--bottom` / klasy `whitelabel` nie zostały
@@ -53,7 +52,7 @@ python3 -m http.server 8932
       przełączników miniatur/outline. Do decyzji produktowej i ostylowania.
 - [ ] **Funkcje 6.x domyślnie włączone**: ciemny motyw (`light-dark()`), nowe skróty,
       inne renderowanie warstwy tekstowej. Do przeglądu.
-- [ ] **Języki**: POC wymusza `pl`. Jeśli potrzebny wybór języka, przełączyć na
+- [ ] **Języki**: Wdrożenie wymusza `pl`. Jeśli potrzebny wybór języka, przełączyć na
       `navigator.language`; pełne `locale/` już jest vendorowane.
 - [ ] **Patch `validateFileURL`**: przy każdej aktualizacji pdf.js trzeba go
       odtworzyć. Alternatywa: same-origin proxy dla PDF-ów (czyściej, ale zmiana
@@ -82,7 +81,7 @@ python3 -m http.server 8932
 - Worker i biblioteka muszą mieć identyczną wersję; przy bumpie podmieniać całe
   `pdfjs-6/` z jednego dist.
 
-## Testy wykonane na POC
+## Testy wykonane
 
 - [x] PDF cross-origin przez `?url=` renderuje się (14 stron).
 - [x] `page-width`, hand tool, polski interfejs.
